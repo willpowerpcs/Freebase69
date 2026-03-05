@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate FreeBase69 Icons</title></head>
+<body style="background:#111;color:#ccc;font-family:monospace;padding:20px">
+<h2>FreeBase69 Icon Generator</h2>
+<p>Right-click each canvas below and "Save image as..." to the icons/ folder.</p>
+
+<div style="display:flex;gap:20px;align-items:end;margin:20px 0">
+  <div>
+    <p>icon16.png</p>
+    <canvas id="c16" width="16" height="16" style="border:1px solid #333;image-rendering:pixelated;width:64px;height:64px"></canvas>
+  </div>
+  <div>
+    <p>icon48.png</p>
+    <canvas id="c48" width="48" height="48" style="border:1px solid #333;width:96px;height:96px"></canvas>
+  </div>
+  <div>
+    <p>icon128.png</p>
+    <canvas id="c128" width="128" height="128" style="border:1px solid #333"></canvas>
+  </div>
+</div>
+
+<h3>Store Promo Tile (440x280) - save as promo-small.png</h3>
+<canvas id="cPromo" width="440" height="280" style="border:1px solid #333"></canvas>
+
+<br><br>
+<button onclick="downloadAll()" style="padding:12px 24px;font-size:16px;cursor:pointer;background:#22c55e;color:#000;border:none;border-radius:6px">
+  Download All Icons as ZIP
+</button>
+
+<script>
+function drawIcon(canvas) {
+  var s = canvas.width;
+  var ctx = canvas.getContext('2d');
+
+  // Background - dark rounded rect
+  ctx.fillStyle = '#0f0f0f';
+  var r = s * 0.15;
+  ctx.beginPath();
+  ctx.moveTo(r, 0);
+  ctx.lineTo(s - r, 0);
+  ctx.quadraticCurveTo(s, 0, s, r);
+  ctx.lineTo(s, s - r);
+  ctx.quadraticCurveTo(s, s, s - r, s);
+  ctx.lineTo(r, s);
+  ctx.quadraticCurveTo(0, s, 0, s - r);
+  ctx.lineTo(0, r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.closePath();
+  ctx.fill();
+
+  // Green glow
+  var grd = ctx.createRadialGradient(s*0.5, s*0.45, 0, s*0.5, s*0.45, s*0.5);
+  grd.addColorStop(0, 'rgba(34,197,94,0.3)');
+  grd.addColorStop(1, 'rgba(34,197,94,0)');
+  ctx.fillStyle = grd;
+  ctx.fill();
+
+  // File icon outline
+  var pad = s * 0.2;
+  var fw = s * 0.5;
+  var fh = s * 0.6;
+  var fold = s * 0.15;
+  var fx = (s - fw) / 2;
+  var fy = (s - fh) / 2 - s * 0.02;
+
+  ctx.strokeStyle = '#22c55e';
+  ctx.lineWidth = Math.max(1, s * 0.04);
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(fx, fy);
+  ctx.lineTo(fx + fw - fold, fy);
+  ctx.lineTo(fx + fw, fy + fold);
+  ctx.lineTo(fx + fw, fy + fh);
+  ctx.lineTo(fx, fy + fh);
+  ctx.closePath();
+  ctx.stroke();
+
+  // Fold line
+  ctx.beginPath();
+  ctx.moveTo(fx + fw - fold, fy);
+  ctx.lineTo(fx + fw - fold, fy + fold);
+  ctx.lineTo(fx + fw, fy + fold);
+  ctx.stroke();
+
+  // Download arrow
+  var ax = s * 0.5;
+  var ay = s * 0.45;
+  var aLen = s * 0.15;
+  var aHead = s * 0.08;
+
+  ctx.strokeStyle = '#22c55e';
+  ctx.lineWidth = Math.max(1, s * 0.05);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(ax, ay - aLen);
+  ctx.lineTo(ax, ay + aLen);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(ax - aHead, ay + aLen - aHead);
+  ctx.lineTo(ax, ay + aLen);
+  ctx.lineTo(ax + aHead, ay + aLen - aHead);
+  ctx.stroke();
+
+  // Bottom bar
+  var by = fy + fh - s * 0.08;
+  ctx.beginPath();
+  ctx.moveTo(fx + s * 0.1, by);
+  ctx.lineTo(fx + fw - s * 0.1, by);
+  ctx.stroke();
+}
+
+function drawPromo(canvas) {
+  var ctx = canvas.getContext('2d');
+  var w = canvas.width, h = canvas.height;
+
+  // Background
+  ctx.fillStyle = '#0a0a0a';
+  ctx.fillRect(0, 0, w, h);
+
+  // Gradient overlay
+  var grd = ctx.createLinearGradient(0, 0, w, h);
+  grd.addColorStop(0, 'rgba(34,197,94,0.15)');
+  grd.addColorStop(1, 'rgba(34,197,94,0)');
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, 0, w, h);
+
+  // Icon in center-left
+  var iconSize = 80;
+  var tempCanvas = document.createElement('canvas');
+  tempCanvas.width = iconSize;
+  tempCanvas.height = iconSize;
+  drawIcon(tempCanvas);
+  ctx.drawImage(tempCanvas, 40, (h - iconSize) / 2);
+
+  // Title
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 36px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('FreeBase69', 140, h / 2 - 15);
+
+  // Subtitle
+  ctx.fillStyle = '#888888';
+  ctx.font = '16px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('One-click Base44 project export', 140, h / 2 + 20);
+
+  // Border
+  ctx.strokeStyle = '#222';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(0, 0, w, h);
+}
+
+drawIcon(document.getElementById('c16'));
+drawIcon(document.getElementById('c48'));
+drawIcon(document.getElementById('c128'));
+drawPromo(document.getElementById('cPromo'));
+
+function downloadAll() {
+  ['c16','c48','c128','cPromo'].forEach(function(id) {
+    var c = document.getElementById(id);
+    var name = {c16:'icon16.png', c48:'icon48.png', c128:'icon128.png', cPromo:'promo-small.png'}[id];
+    var a = document.createElement('a');
+    a.download = name;
+    a.href = c.toDataURL('image/png');
+    a.click();
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  width: 360px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0f0f0f;
+  color: #e0e0e0;
+  padding: 16px;
+}
+h1 {
+  font-size: 16px;
+  margin-bottom: 4px;
+  color: #fff;
+}
+.subtitle {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 16px;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 8px;
+}
+#extractBtn {
+  background: #22c55e;
+  color: #000;
+}
+#extractBtn:hover { background: #16a34a; }
+#extractBtn:disabled {
+  background: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+#stopBtn {
+  background: #ef4444;
+  color: #fff;
+  display: none;
+}
+#stopBtn:hover { background: #dc2626; }
+.settings {
+  margin-bottom: 12px;
+}
+.settings label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+.settings input {
+  width: 60px;
+  padding: 4px 8px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  text-align: right;
+}
+#log {
+  background: #1a1a1a;
+  border: 1px solid #262626;
+  border-radius: 8px;
+  padding: 10px;
+  font-family: 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 11px;
+  height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  display: none;
+}
+#log.visible { display: block; }
+.log-folder { color: #facc15; }
+.log-file { color: #60a5fa; }
+.log-ok { color: #22c55e; }
+.log-warn { color: #f97316; }
+.log-info { color: #888; }
+#progress {
+  margin: 8px 0;
+  font-size: 12px;
+  color: #888;
+  display: none;
+}
+#progress.visible { display: block; }
+.bar {
+  height: 3px;
+  background: #262626;
+  border-radius: 2px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: #22c55e;
+  width: 0%;
+  transition: width 0.3s;
+}
+</style>
+</head>
+<body>
+  <h1>FreeBase69</h1>
+  <p class="subtitle">Navigate to your Base44 project's code view, then click Extract.</p>
+
+  <div class="settings">
+    <label>Click delay (ms) <input type="number" id="clickDelay" value="1200"></label>
+    <label>Expand delay (ms) <input type="number" id="expandDelay" value="800"></label>
+  </div>
+
+  <button id="extractBtn">Extract All Files (.zip)</button>
+  <button id="stopBtn">Stop Extraction</button>
+
+  <div id="progress">
+    <span id="progressText">Preparing...</span>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+  </div>
+
+  <div id="log"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
